@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Services | Plumbing Supply Stores</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- AOS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent:#0ea5e9;
+      --dark:#04263a;
+      --muted:#6b7280;
+      --glass: rgba(255,255,255,0.08);
+    }
+    body{font-family:'Poppins',sans-serif;background:linear-gradient(180deg,#e8f7ff 0%,#f8feff 40%);color:var(--dark);}    
+ html,body{
+        overflow-x: hidden;
+    }
+    /* Wave Background */
+    .wave-bg {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(to bottom,#dff4ff,#b8e8ff);
+    }
+    .wave-bg::before {
+      content:"";
+      position:absolute;
+      top:0;left:0;width:200%;height:200px;
+      background:url('images/plumbing.jpg');
+      background-size:cover;
+      animation:wave 6s linear infinite;
+      opacity:0.3;
+    }
+    @keyframes wave { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+    /* Hero */
+    .hero { padding:120px 0; text-align:center; color:#003d66; }
+    .hero h1{font-size:3rem;font-weight:700;}
+
+    /* Service Cards */
+    .service-card{
+      background:white;border-radius:20px;padding:30px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.1);
+      transition:.3s;
+    }
+    .service-card:hover{transform:translateY(-8px);}  
+       /* Footer */
+    footer {
+      background: #003d66;
+      color: #fff;
+      padding: 40px 0;
+    }
+
+    footer a { color: #aad7ff; text-decoration: none; }  
+
+    @media(max-width:450px){
+      .hero h1{font-size:2rem;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar navbar-expand-lg navbar-light py-3">
+  <div class="container-lg">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <div style="width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;color:white;margin-right:10px;font-weight:700">P</div>
+      <div>
+        <div class="brand">PlumbWave Supplies</div>
+        <small style="color:var(--muted);font-size:12px">Everything flows right</small>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-2 align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link active" href="service.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="btn btn-outline-primary ms-lg-3" href="book.html">Book Now</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="wave-bg hero">
+  <div class="container">
+    <h1 data-aos="fade-up">Our Plumbing Services</h1>
+    <p data-aos="fade-up" data-aos-delay="200">Professional, Fast, and Reliable Plumbing Solutions</p>
+  </div>
+</section>
+
+<!-- SERVICES GRID -->
+<section class="container py-5">
+  <div class="row g-4">
+
+    <div class="col-md-4" data-aos="fade-up">
+      <div class="service-card text-center">
+        <div style="font-size:45px">🔧</div>
+        <h4>Pipe Installation</h4>
+        <p>High-quality pipe fittings and quick installation by trained professionals.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+      <div class="service-card text-center">
+        <div style="font-size:45px">🚰</div>
+        <h4>Leakage Repair</h4>
+        <p>Quick diagnosis and repair of water leakages with modern tools.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+      <div class="service-card text-center">
+        <div style="font-size:45px">🛁</div>
+        <h4>Bathroom Fittings</h4>
+        <p>Complete installation of taps, showers, sinks, and bathroom accessories.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4" data-aos="fade-up">
+      <div class="service-card text-center">
+        <div style="font-size:45px">🔥</div>
+        <h4>Water Heater Repair</h4>
+        <p>Trusted repair & replacement for all types of water heating systems.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+      <div class="service-card text-center">
+        <div style="font-size:45px">🧰</div>
+        <h4>Drain Cleaning</h4>
+        <p>Fast and efficient cleaning of clogged drains and pipelines.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+      <div class="service-card text-center">
+        <div style="font-size:45px">🏠</div>
+        <h4>Home Plumbing Checkup</h4>
+        <p>Full plumbing inspection to ensure your home’s system runs smoothly.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h5>Plumbing Supply Stores</h5>
+          <p>Best quality plumbing products for homes, buildings, and industries.</p>
+        </div>
+        <div class="col-md-4">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Products</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h5>Contact</h5>
+          <p>Email: info@plumbstore.com</p>
+          <p>Phone: +91 98765 43210</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>AOS.init();</script>
+</body>
+</html>

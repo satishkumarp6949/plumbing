@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plumbing Supply Stores</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- AOS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent:#0ea5e9; /* bright water blue */
+      --dark:#04263a;
+      --muted:#6b7280;
+      --glass: rgba(255,255,255,0.08);
+    }
+    *{box-sizing:border-box}
+    body{font-family: 'Poppins', sans-serif; background:linear-gradient(180deg,#e8f7ff 0%, #f8feff 40%); color:var(--dark);}
+ html,body{
+        overflow-x: hidden;
+    }
+    /* Wave background using SVG repeated at top */
+    .hero{
+      position:relative; overflow:hidden; padding:6rem 0 4rem; 
+      background: linear-gradient(180deg, rgba(14,165,233,0.08), rgba(2,6,23,0));
+    }
+    .hero::before{
+      content:''; position:absolute; left:0; right:0; top:0; height:220px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%230ea5e9" fill-opacity="0.12" d="M0,96L48,128C96,160,192,224,288,213.3C384,203,480,117,576,96C672,75,768,117,864,133.3C960,149,1056,139,1152,160C1248,181,1344,235,1392,261.3L1440,288L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path></svg>') center/cover no-repeat;
+      transform:translateY(-60px);
+      pointer-events:none; opacity:0.95;
+    }
+
+    .container-lg{z-index:2; position:relative}
+    .brand{font-weight:700; color:var(--dark); letter-spacing:0.2px}
+    .nav-link{color:var(--dark) !important}
+
+    /* Product cards */
+    .card-product{border:0; border-radius:16px; box-shadow:0 8px 28px rgba(2,6,23,0.06); overflow:hidden}
+    .card-product .card-body{padding:1rem}
+    .product-img{height:160px; background:linear-gradient(120deg, rgba(14,165,233,0.06), rgba(2,6,23,0.02)); display:flex; align-items:center; justify-content:center}
+    .product-img img{max-height:120px; width:auto}
+
+    /* Wave separators */
+    .wave-divider{height:80px; background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%230ea5e9" fill-opacity="0.06" d="M0,32L48,53.3C96,75,192,117,288,128C384,139,480,117,576,96C672,75,768,53,864,42.7C960,32,1056,32,1152,48C1248,64,1344,96,1392,112L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') center/cover no-repeat}
+
+    /* Services */
+    .service-card{background:var(--glass); border-radius:12px; padding:1.25rem; backdrop-filter: blur(6px); border:1px solid rgba(255,255,255,0.04)}
+
+     /* Footer */
+    footer {
+      background: #003d66;
+      color: #fff;
+      padding: 40px 0;
+    }
+
+    footer a { color: #aad7ff; text-decoration: none; }
+
+    /* Utilities */
+    .badge-accent{background:linear-gradient(90deg,var(--accent),#60a5fa); color:white; padding:.35rem .6rem; border-radius:999px}
+
+    /* Responsive tweaks for 450px */
+    @media (max-width:450px){
+      .hero{padding:4rem 0 2rem}
+      .product-img{height:120px}
+      .product-img img{max-height:90px}
+      .nav-link{font-size:14px}
+      .brand{font-size:18px}
+      .service-card{padding:0.9rem}
+      .wave-divider{height:48px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-light py-3">
+    <div class="container-lg">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <div style="width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;color:white;margin-right:10px;font-weight:700">P</div>
+        <div>
+          <div class="brand">PlumbWave Supplies</div>
+          <small style="color:var(--muted);font-size:12px">Everything flows right</small>
+        </div>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-2 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="btn btn-outline-primary ms-lg-3" href="book.html">Book Now</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container-lg">
+      <div class="row align-items-center">
+        <div class="col-lg-6" data-aos="fade-right">
+          <h1 class="display-5 fw-bold">Quality plumbing supplies — built to flow.</h1>
+          <p class="lead text-muted">Pipes, fittings, valves and fixtures with industry-grade reliability. Fast shipping, expert support and installation guidance.</p>
+          <div class="d-flex gap-2 mt-3">
+            <a href="#products" class="btn btn-primary btn-lg">Browse Products</a>
+            <a href="#contact" class="btn btn-link">Request Quote</a>
+          </div>
+
+          <div class="mt-4 d-flex gap-3">
+            <div class="d-flex align-items-center">
+              <div class="me-2 badge-accent">1000+</div>
+              <div class="text-muted">SKUs in stock</div>
+            </div>
+            <div class="d-flex align-items-center">
+              <div class="me-2 badge-accent">24/7</div>
+              <div class="text-muted">Support & Advice</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="card card-product">
+            <div class="product-img">
+              <!-- placeholder illustrations made with SVG -->
+              <svg width="220" height="140" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="40" width="160" height="80" rx="8" fill="#e6f9ff" stroke="#bfeeff" />
+                <circle cx="190" cy="70" r="30" fill="#e6f9ff" />
+                <path d="M40 60 Q80 20 140 60" stroke="#0ea5e9" stroke-width="4" fill="none" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="card-body">
+              <h5 class="mb-1">Premium Brass Valve</h5>
+              <p class="mb-2 text-muted small">High-durability gate valve — suitable for residential & commercial systems.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="fw-bold">₹899</div>
+                <a class="btn btn-sm btn-outline-primary" href="#">Add to cart</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <div class="wave-divider"></div>
+
+  <!-- PRODUCTS -->
+  <section id="products" class="py-5">
+    <div class="container-lg">
+      <div class="text-center mb-4" data-aos="fade-up">
+        <h2>Featured Products</h2>
+        <p class="text-muted">Hand-picked items for common plumbing jobs.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-sm-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="50">
+          <div class="card card-product h-100">
+            <div class="product-img"><img src="images/CPVC-pipes-min_cla4kg.png" alt="Pipe"></div>
+            <div class="card-body">
+              <h6 class="mb-1">CPVC Pipe — 2m</h6>
+              <p class="small text-muted mb-2">Heat-resistant pipe for hot water lines.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="fw-bold">₹250</div>
+                <a class="btn btn-sm btn-primary" href="#">Buy</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+          <div class="card card-product h-100">
+            <div class="product-img"><img src="images/lpg gas compression fittings__67540.original.jpg" alt="Fitting"></div>
+            <div class="card-body">
+              <h6 class="mb-1">Compression Fitting</h6>
+              <p class="small text-muted mb-2">Easy-install brass fitting.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="fw-bold">₹60</div>
+                <a class="btn btn-sm btn-primary" href="#">Buy</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="150">
+          <div class="card card-product h-100">
+            <div class="product-img"><img src="images/value.avif" alt="Valve"></div>
+            <div class="card-body">
+              <h6 class="mb-1">Ball Valve — 3/4"</h6>
+              <p class="small text-muted mb-2">Robust ball valve for quick shut-off.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="fw-bold">₹420</div>
+                <a class="btn btn-sm btn-primary" href="#">Buy</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+          <div class="card card-product h-100">
+            <div class="product-img"><img src="images/censor.jpg" alt="Faucet"></div>
+            <div class="card-body">
+              <h6 class="mb-1">Sensor Faucet</h6>
+              <p class="small text-muted mb-2">Water-saving sensor faucet with warranty.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="fw-bold">₹3499</div>
+                <a class="btn btn-sm btn-primary" href="#">Buy</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="py-5 bg-white">
+    <div class="container-lg">
+      <div class="text-center mb-4" data-aos="fade-up">
+        <h2>Services & Support</h2>
+        <p class="text-muted">Design, supply, and onsite assistance from certified plumbers.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="50">
+          <div class="service-card h-100">
+            <h5>System Design</h5>
+            <p class="small text-muted">We help design efficient piping layouts and select compatible materials.</p>
+            <a class="small" href="#">Learn more →</a>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="service-card h-100">
+            <h5>Bulk Supply</h5>
+            <p class="small text-muted">Special pricing for contractors and renovation projects.</p>
+            <a class="small" href="#">Contact sales →</a>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
+          <div class="service-card h-100">
+            <h5>Installation Support</h5>
+            <p class="small text-muted">Find certified technicians or order parts for self-installation.</p>
+            <a class="small" href="#">Find a tech →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wave-divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-5">
+    <div class="container-lg">
+      <div class="row align-items-center">
+        <div class="col-md-6" data-aos="fade-right">
+          <h3>About PlumbWave</h3>
+          <p class="text-muted">Trusted supplier since 2008. We focus on durable materials, clear specs and technical support so your projects finish on time and under budget.</p>
+          <ul class="small text-muted">
+            <li>Extensive inventory across pipes, valves and fixtures</li>
+            <li>Quality-checked products from certified manufacturers</li>
+            <li>Nationwide delivery & contractor programs</li>
+          </ul>
+        </div>
+        <div class="col-md-6" data-aos="fade-left">
+          <div class="card p-3">
+            <div class="d-flex gap-3 align-items-center">
+              <div style="width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,#e6f9ff,#d6f0ff);display:flex;align-items:center;justify-content:center">🔧</div>
+              <div>
+                <div class="fw-bold">Expert Technical Advice</div>
+                <div class="small text-muted">Schedule a free consultation with our engineers.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="py-5 bg-white">
+    <div class="container-lg">
+      <div class="text-center mb-4" data-aos="fade-up">
+        <h2>Gallery</h2>
+        <p class="text-muted">Installations and product close-ups.</p>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-6 col-md-3" data-aos="flip-left"><img src="https://via.placeholder.com/400x300?text=Install+1" class="img-fluid rounded" alt=""></div>
+        <div class="col-6 col-md-3" data-aos="flip-left" data-aos-delay="50"><img src="https://via.placeholder.com/400x300?text=Install+2" class="img-fluid rounded" alt=""></div>
+        <div class="col-6 col-md-3" data-aos="flip-left" data-aos-delay="100"><img src="https://via.placeholder.com/400x300?text=Warehouse" class="img-fluid rounded" alt=""></div>
+        <div class="col-6 col-md-3" data-aos="flip-left" data-aos-delay="150"><img src="https://via.placeholder.com/400x300?text=Products" class="img-fluid rounded" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-5">
+    <div class="container-lg">
+      <div class="row g-4">
+        <div class="col-lg-6" data-aos="fade-right">
+          <h3>Get in touch</h3>
+          <p class="text-muted">Questions? Need a quote? Drop us a message and our team will respond within one business day.</p>
+
+          <form>
+            <div class="mb-3">
+              <label class="form-label">Name</label>
+              <input class="form-control" placeholder="Your name">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input class="form-control" placeholder="you@example.com">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Message</label>
+              <textarea class="form-control" rows="4" placeholder="Tell us about your project"></textarea>
+            </div>
+            <button class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="card p-4">
+            <h5>Store Locations</h5>
+            <p class="small text-muted">Mumbai • Delhi • Bengaluru • Chennai</p>
+            <hr>
+            <h6>Customer Support</h6>
+            <p class="small text-muted mb-0">support@plumbwave.example • +91 98765 43210</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h5>Plumbing Supply Stores</h5>
+          <p>Best quality plumbing products for homes, buildings, and industries.</p>
+        </div>
+        <div class="col-md-4">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Products</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h5>Contact</h5>
+          <p>Email: info@plumbstore.com</p>
+          <p>Phone: +91 98765 43210</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({duration:800, once:true});
+  </script>
+</body>
+</html>
